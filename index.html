@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#0b0b0c">
+<meta name="theme-color" content="#fbfaf8">
 <meta name="description" content="Basu Saha — independent book cover designer and illustrator crafting visual identities for authors and publishers.">
 <title>Basu Saha — Book Cover Designer and Illustrator</title>
 
@@ -44,17 +44,17 @@
   --row-gap: var(--gutter);
   --margin: var(--gutter);
 
-  /* Dark theme */
-  --bg: #0b0b0c;
-  --bg-raised: #161618;
-  --header-bg: rgba(11, 11, 12, 0.84);
-  --line: #222226;
-  --ink: #f4f2ee;
-  --ink-dim: #8e8d94;
+  /* Light theme */
+  --bg: #fbfaf8;
+  --bg-raised: #efede8;
+  --header-bg: rgba(251, 250, 248, 0.88);
+  --line: #e4e1da;
+  --ink: #141416;
+  --ink-dim: #5f5e66;
   --accent: #f5e400;
   --accent-ink: #0b0b0c;
-  --modal-title-color: #f4f2ee;
-  --modal-desc-color: #96959b;
+  --modal-title-color: #141416;
+  --modal-desc-color: #5f5e66;
 }
 
 * {
@@ -63,7 +63,7 @@
 
 html {
   scroll-behavior: smooth;
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 body {
@@ -80,7 +80,7 @@ a {
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--ink);
   outline-offset: 3px;
 }
 
@@ -229,16 +229,16 @@ nav a:hover {
   margin-top: 0;
   font-size: 0.76rem;
   font-weight: 500;
-  color: var(--accent);
+  color: var(--ink);
   text-decoration: none;
-  border-bottom: 1px solid rgba(245, 228, 0, 0.45);
+  border-bottom: 2px solid var(--accent);
   padding-bottom: 1px;
-  transition: border-color 0.2s ease, opacity 0.2s ease;
+  transition: opacity 0.2s ease, border-color 0.2s ease;
 }
 
 .cover-cta:hover {
-  border-bottom-color: var(--accent);
-  opacity: 0.85;
+  border-bottom-color: var(--ink);
+  opacity: 0.75;
 }
 
 /* ---------- Tablet & Desktop Columns ---------- */
@@ -428,7 +428,7 @@ footer {
 .modal-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(4, 4, 5, 0.94);
+  background: rgba(251, 250, 248, 0.96);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   display: flex;
@@ -467,7 +467,7 @@ footer {
   max-height: 68vh;
   object-fit: contain;
   border-radius: 0;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.75);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.14);
 }
 
 .modal-info {
@@ -987,4 +987,4 @@ window.addEventListener('scroll', () => {
 </script>
 
 </body>
-</html>
+  </html>
