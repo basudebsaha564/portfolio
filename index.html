@@ -40,9 +40,9 @@
 <style>
 :root {
   --sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-  --gutter: 12px;
-  --row-gap: 24px;
-  --margin: clamp(12px, 2.2vw, 24px);
+  --gutter: 8px;
+  --row-gap: var(--gutter);
+  --margin: var(--gutter);
 
   /* Dark theme */
   --bg: #0b0b0c;
@@ -176,10 +176,10 @@ nav a:hover {
   }
 }
 
-/* ---------- Gallery (Masonry with Chris Allen–style Captions) ---------- */
+/* ---------- Gallery (Masonry) ---------- */
 
 #work {
-  padding: 8px var(--margin) clamp(40px, 6vw, 64px);
+  padding: var(--gutter) var(--margin) clamp(40px, 6vw, 64px);
 }
 
 .gallery {
@@ -251,8 +251,7 @@ nav a:hover {
 
 @media (min-width: 1024px) {
   :root {
-    --gutter: 16px;
-    --row-gap: 32px;
+    --gutter: 12px;
   }
 
   .gallery {
