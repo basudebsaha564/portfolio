@@ -208,6 +208,7 @@ nav a:hover {
 }
 
 .cover-thumb {
+  position: relative;
   overflow: hidden;
   background: var(--bg-raised);
   line-height: 0;
@@ -225,35 +226,42 @@ nav a:hover {
   transform: scale(1.02);
 }
 
-/* Floating Amazon Pill Overlay */
-.cover-badge {
+/* Bottom Shadow Overlay + Underlined Amazon Link */
+.gallery-item.has-overlay .cover-thumb::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 36%;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.72) 0%,
+    rgba(0, 0, 0, 0.28) 55%,
+    transparent 100%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+.cover-link-overlay {
   position: absolute;
   right: 8px;
   bottom: 8px;
   z-index: 2;
-  display: inline-flex;
-  align-items: center;
-  gap: 3px;
-  padding: 4px 8px;
-  border-radius: 999px;
-  background: rgba(15, 15, 17, 0.78);
   color: #fbfaf8;
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  font-size: 0.65rem;
+  font-size: 0.68rem;
   font-weight: 500;
   line-height: 1.2;
   letter-spacing: 0.01em;
   text-decoration: none;
-  transition: background 0.2s ease, transform 0.2s ease;
+  border-bottom: 1px solid rgba(251, 250, 248, 0.9);
+  padding-bottom: 1px;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+  transition: opacity 0.2s ease, border-color 0.2s ease;
 }
 
-.cover-badge:hover {
-  background: var(--accent);
-  color: var(--accent-ink);
-  border-color: var(--accent);
-  transform: translateY(-1px);
+.cover-link-overlay:hover {
+  opacity: 0.8;
+  border-bottom-color: var(--accent);
 }
 
 /* ---------- Desktop 4 Columns ---------- */
@@ -263,11 +271,10 @@ nav a:hover {
     column-count: 4;
   }
 
-  .cover-badge {
-    right: 12px;
+  .cover-link-overlay {
+    right: 14px;
     bottom: 12px;
-    padding: 5px 10px;
-    font-size: 0.74rem;
+    font-size: 0.8rem;
   }
 }
 
@@ -542,7 +549,7 @@ footer {
     <div class="gallery" id="gallery">
 
       <!-- 1. Official Published Cover First -->
-      <article class="gallery-item">
+      <article class="gallery-item has-overlay">
         <button
           type="button"
           data-title="Astral Abyss • Nelson Mwova"
@@ -560,11 +567,11 @@ footer {
           </div>
         </button>
         <a
-          class="cover-badge"
+          class="cover-link-overlay"
           href="https://amzn.in/d/0fK2A5ND"
           target="_blank"
           rel="noopener"
-          aria-label="Buy Astral Abyss on Amazon"
+          aria-label="Check Astral Abyss on Amazon"
         >Amazon ↗</a>
       </article>
 
